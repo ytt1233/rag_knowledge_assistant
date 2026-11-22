@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from schema.request import ChatRequest, SearchRequest, AnswerRequest
+from schema.request import ChatRequest, SearchRequest, AnswerRequest , ResponsibilityAnswerRequest
 from schema.response import ChatResponse, SearchResponse, SearchResultResponse, AnswerResponse
 
 from rag.pipeline import RAGPipeline
@@ -36,7 +36,7 @@ pipeline = RAGPipeline(
     generator=generator,
 )
 
-
+#通用 RAG 问答
 @app.post(
     "/chat",
     response_model=ChatResponse
@@ -56,6 +56,7 @@ def chat(request: ChatRequest):
         citations=result["citations"],
     )
 
+#检索保险条款
 @app.post("/search", response_model=SearchResponse)
 def search(request: SearchRequest):
     results = pipeline.search(
@@ -79,6 +80,7 @@ def search(request: SearchRequest):
         ],
     )
 
+#免责判断
 @app.post("/answer", response_model=AnswerResponse)
 def answer(request: AnswerRequest):
 
@@ -95,3 +97,19 @@ def answer(request: AnswerRequest):
         answer=answer,
     )
 
+# 基于保险责任条款判断用户描述的事实是否属于保险责任范围
+@app.post("/answer/responsibility", response_model=AnswerResponse)
+def answer_responsibility(request: ResponsibilityAnswerRequest):
+
+    prompt = PromptBuilder.build_responsibility_from_evidence(
+        query=request.query,
+        responsibility_results=request.responsibility_results,
+        definition_results=request.definition_results,
+    )
+
+    answer = generator.generate(prompt)
+
+    return AnswerResponse(
+        query=request.query,
+        answer=answer,
+    )

@@ -18,6 +18,7 @@ class SearchResultResponse(BaseModel):
 
     score: float
 
+
 class SearchResponse(BaseModel):
 
     query: str

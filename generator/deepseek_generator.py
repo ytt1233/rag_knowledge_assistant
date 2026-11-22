@@ -10,7 +10,7 @@ class DeepSeekGenerator(BaseGenerator):
     def __init__(
         self,
         model_name: str = "deepseek-chat",
-        api_key: str = "sk-04577a9da3354fe193eea98f3472cf3f",
+        api_key: str = "sk-",
         base_url: str = "https://api.deepseek.com",
         temperature: float = 0.2
     ):
