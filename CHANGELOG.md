@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is inspired by **Keep a Changelog**.
 
 ---
+## [Unreleased] - 2026-11-17 
+
+### Changed
+
+- 优化保险条款相关 Prompt，提升保险责任判断与免责判断的准确性。
+
 ## [v1.2.1] - 2026-09-29
 
 ### Added
